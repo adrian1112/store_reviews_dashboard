@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Reseñas de la app · Banco del Austro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Reseñas de la app</h1>
+    <p id="updated" class="muted">Cargando…</p>
+  </header>
+
+  <main>
+    <section class="filters" aria-label="Filtros">
+      <label>Sistema operativo
+        <select id="f-os">
+          <option value="">Todos</option>
+          <option value="android">Android</option>
+          <option value="ios">iOS</option>
+        </select>
+      </label>
+      <label>Versión
+        <select id="f-version"><option value="">Todas</option></select>
+      </label>
+      <label>Estrellas
+        <select id="f-rating">
+          <option value="">Todas</option>
+          <option value="5">5</option>
+          <option value="4">4</option>
+          <option value="3">3</option>
+          <option value="2">2</option>
+          <option value="1">1</option>
+        </select>
+      </label>
+      <label class="grow">Buscar en comentarios
+        <input id="f-text" type="search" placeholder="Ej.: transferencia, huella…">
+      </label>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+
+    <section class="kpis" aria-label="Resumen">
+      <div class="kpi"><span class="kpi-value" id="k-count">–</span><span class="kpi-label">Reseñas</span></div>
+      <div class="kpi"><span class="kpi-value" id="k-avg">–</span><span class="kpi-label">Promedio de estrellas</span></div>
+      <div class="kpi"><span class="kpi-value" id="k-low">–</span><span class="kpi-label">De 1 a 2 estrellas</span></div>
+      <div class="kpi"><span class="kpi-value" id="k-lowpct">–</span><span class="kpi-label">% de 1 a 2 estrellas</span></div>
+    </section>
+
+    <section class="charts">
+      <div class="card wide">
+        <h2>Evolución mensual</h2>
+        <div class="chart-box"><canvas id="c-month"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Distribución de estrellas</h2>
+        <div class="chart-box"><canvas id="c-dist"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Promedio por versión</h2>
+        <div class="chart-box"><canvas id="c-version"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Comentarios <span id="t-count" class="muted"></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>SO</th><th>Versión</th><th>Estrellas</th><th>Comentario</th></tr>
+          </thead>
+          <tbody id="t-body"></tbody>
+        </table>
+      </div>
+      <button id="t-more" type="button" hidden>Ver más</button>
+    </section>
+  </main>
+
+  <footer class="muted">
+    Reseñas públicas de la App Store y Google Play. Google solo entrega reseñas con comentario
+    de los últimos 7 días, por lo que el historial de Android parte de la primera captura.
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
